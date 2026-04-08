@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Segredo da Conexão Plena — Guia Definitivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D98B;
+    --gold-dark: #8B6914;
+    --deep: #0D0A0B;
+    --surface: #1A1318;
+    --surface2: #221B1F;
+    --rose: #C4607A;
+    --rose-light: #F2A8BC;
+    --text: #F5EFE6;
+    --muted: #A89B8C;
+    --accent: #E8C4CF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem 5rem;
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(196,96,122,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 100%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      var(--deep);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.08));
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(201,168,76,0.5);
+    box-shadow: 0 0 60px rgba(196,96,122,0.25);
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.9s ease both;
+  }
+
+  /* Imagem placeholder estilizada */
+  .hero-visual {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(196,96,122,0.3) 0%, rgba(201,168,76,0.2) 100%);
+    border: 2px solid rgba(201,168,76,0.5);
+    box-shadow: 0 0 80px rgba(196,96,122,0.3), 0 0 30px rgba(201,168,76,0.15);
+    margin: 0 auto 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    animation: fadeDown 0.9s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 40% 35%, rgba(255,255,255,0.08) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.15;
+    max-width: 820px;
+    margin: 0 auto 1.5rem;
+    animation: fadeDown 1s ease both 0.1s;
+  }
+
+  .hero h1 em {
+    color: var(--rose-light);
+    font-style: italic;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 580px;
+    margin: 0 auto 3rem;
+    font-weight: 300;
+    animation: fadeDown 1s ease both 0.2s;
+  }
+
+  .hero-sub strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .cta-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold) 0%, #E8B84B 50%, var(--gold-dark) 100%);
+    color: #1a0f05;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    padding: 1.1rem 3rem;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 40px rgba(201,168,76,0.4), 0 2px 8px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeDown 1s ease both 0.3s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .cta-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 50px rgba(201,168,76,0.55), 0 4px 16px rgba(0,0,0,0.3);
+  }
+
+  .cta-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 1rem;
+    animation: fadeDown 1s ease both 0.4s;
+  }
+
+  /* SOCIAL PROOF BAR */
+  .proof-bar {
+    background: var(--surface);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .proof-item {
+    text-align: center;
+  }
+
+  .proof-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .proof-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em { color: var(--rose-light); font-style: italic; }
+  .section-title span {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* PROBLEM SECTION */
+  .problem-section {
+    text-align: center;
+    background: var(--surface);
+    max-width: 100%;
+    padding: 5rem 2rem;
+  }
+
+  .problem-section > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+
+  .problem-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .problem-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(196,96,122,0.15);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(196,96,122,0.5), transparent);
+  }
+
+  .problem-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .problem-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+  }
+  .problem-card p { font-size: 0.9rem; color: var(--muted); }
+
+  /* MODULES */
+  .modules-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 720px) { .modules-wrap { grid-template-columns: 1fr; } }
+
+  .module-card {
+    background: var(--surface2);
+    border-radius: 20px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .module-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .module-header {
+    padding: 2rem;
+    position: relative;
+  }
+
+  .module-card:first-child .module-header {
+    background: linear-gradient(135deg, rgba(196,96,122,0.2), rgba(196,96,122,0.05));
+  }
+  .module-card:last-child .module-header {
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.05));
+  }
+
+  .module-num {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .module-card:last-child .module-num { color: var(--gold-light); }
+
+  .module-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .module-visual {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .module-visual-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .module-card:first-child .module-visual {
+    background: linear-gradient(180deg, rgba(196,96,122,0.1), rgba(0,0,0,0.3));
+  }
+  .module-card:last-child .module-visual {
+    background: linear-gradient(180deg, rgba(201,168,76,0.1), rgba(0,0,0,0.3));
+  }
+
+  .module-list {
+    padding: 1.5rem 2rem;
+    list-style: none;
+  }
+
+  .module-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .module-list li:last-child { border-bottom: none; }
+
+  .check {
+    color: var(--gold);
+    font-size: 0.8rem;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .module-card:first-child .check { color: var(--rose-light); }
+
+  /* VISUAL BENEFITS */
+  .benefits-visual {
+    background: var(--surface);
+    max-width: 100%;
+    padding: 5rem 2rem;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .benefit-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .benefit-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-4px);
+  }
+
+  .benefit-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .benefit-card h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .benefit-card p { font-size: 0.85rem; color: var(--muted); }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    text-align: center;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testi-card {
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: left;
+    position: relative;
+  }
+
+  .testi-quote {
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    font-family: 'Playfair Display', serif;
+    opacity: 0.4;
+  }
+
+  .testi-text {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .testi-name { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+  .testi-location { font-size: 0.78rem; color: var(--muted); }
+
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.2rem; }
+
+  /* PRICE SECTION */
+  .price-section {
+    text-align: center;
+    background: var(--surface);
+    max-width: 100%;
+    padding: 6rem 2rem;
+  }
+
+  .price-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(196,96,122,0.05));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    max-width: 520px;
+    margin: 3rem auto 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--gold), var(--rose));
+  }
+
+  .price-best {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #1a0f05;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+
+  .price-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .price-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+
+  .price-old {
+    font-size: 1.1rem;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-bottom: 0.3rem;
+  }
+
+  .price-current {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .price-period { font-size: 0.9rem; color: var(--muted); margin-bottom: 2rem; margin-top: 0.5rem; }
+
+  .price-includes {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+
+  .price-includes li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .price-includes li:last-child { border-bottom: none; }
+  .price-check { color: var(--gold); }
+
+  .guarantee {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.2rem;
+    margin-top: 1.5rem;
+    text-align: left;
+  }
+
+  .guarantee-icon { font-size: 2rem; flex-shrink: 0; }
+  .guarantee-text h4 { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.25rem; color: var(--text); }
+  .guarantee-text p { font-size: 0.8rem; color: var(--muted); }
+
+  /* FAQ */
+  .faq-list { margin-top: 2.5rem; max-width: 720px; }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 1.5rem 0;
+  }
+
+  .faq-q {
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text);
+  }
+
+  .faq-q::after { content: '+'; color: var(--gold); font-size: 1.3rem; flex-shrink: 0; }
+  .faq-item.open .faq-q::after { content: '−'; }
+
+  .faq-a {
+    color: var(--muted);
+    font-size: 0.92rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, margin 0.3s;
+  }
+
+  .faq-item.open .faq-a { max-height: 300px; margin-top: 1rem; }
+
+  /* FINAL CTA */
+  .final-cta {
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(196,96,122,0.12) 0%, transparent 70%), var(--deep);
+    max-width: 100%;
+    padding: 7rem 2rem;
+  }
+
+  .final-cta .section-title { max-width: 700px; margin: 1rem auto; }
+  .final-cta .section-desc { margin: 0 auto 3rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--gold); }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 4px;
+    margin: 1.2rem 0;
+  }
+
+  .divider.center { margin: 1.2rem auto; }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 8px 40px rgba(201,168,76,0.4), 0 2px 8px rgba(0,0,0,0.3); }
+    50% { box-shadow: 0 12px 60px rgba(201,168,76,0.6), 0 4px 12px rgba(0,0,0,0.3); }
+  }
+
+  .cta-primary { animation: fadeDown 1s ease both 0.3s, pulse-glow 2.5s ease-in-out infinite 1.5s; }
+
+  .scroll-reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* URGENCY BAR */
+  .urgency-bar {
+    background: linear-gradient(90deg, var(--rose), #a0384f);
+    color: #fff;
+    text-align: center;
+    padding: 0.7rem 2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .urgency-bar strong { color: var(--gold-light); }
+
+  /* VISUAL ILLUSTRATION */
+  .couple-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+  }
+
+  .couple-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+  }
+
+  .couple-circle.his {
+    background: linear-gradient(135deg, rgba(100, 149, 237, 0.2), rgba(70, 100, 180, 0.1));
+    border: 2px solid rgba(100, 149, 237, 0.3);
+  }
+
+  .couple-circle.her {
+    background: linear-gradient(135deg, rgba(196,96,122,0.25), rgba(196,96,122,0.1));
+    border: 2px solid rgba(196,96,122,0.4);
+  }
+
+  .couple-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .connector-heart { font-size: 2rem; color: var(--gold); }
+  .connector-label { font-size: 0.75rem; color: var(--muted); text-align: center; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* responsive */
+  @media (max-width: 600px) {
+    .proof-bar { gap: 1.5rem; }
+    .price-current { font-size: 2.8rem; }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  ⏳ Oferta especial: <strong>70% OFF</strong> por tempo limitado — Acesso imediato ao guia completo
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">✦ Guia Definitivo da Conexão Plena ✦</div>
+
+  <div class="hero-visual scroll-reveal">
+    <div class="module-visual-inner">💑</div>
+  </div>
+
+  <h1>
+    Chega de <em>insegurança</em> no quarto.<br>
+    Aprenda os <span>segredos que transformam</span><br>
+    qualquer relacionamento.
+  </h1>
+
+  <p class="hero-sub">
+    <strong>10 tratamentos comprovados para ejaculação precoce</strong> + <strong>10 caminhos certeiros para o orgasmo feminino</strong> — tudo em um único guia prático, discreto e baseado em ciência.
+  </p>
+
+  <a href="#preco" class="cta-primary">
+    ✦ Quero acesso agora &rarr;
+  </a>
+  <p class="cta-note">🔒 Compra 100% discreta · Acesso imediato · Garantia de 7 dias</p>
+</section>
+
+<!-- SOCIAL PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-item">
+    <div class="proof-number">+12.400</div>
+    <div class="proof-label">Casais transformados</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-number">97%</div>
+    <div class="proof-label">Taxa de satisfação</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-number">20</div>
+    <div class="proof-label">Técnicas exclusivas</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-number">7 dias</div>
+    <div class="proof-label">Garantia total</div>
+  </div>
+</div>
+
+<!-- PROBLEM SECTION -->
+<div class="problem-section">
+  <p class="section-tag scroll-reveal">A realidade que ninguém fala</p>
+  <h2 class="section-title scroll-reveal">Você se identificou com <em>alguma dessas</em> situações?</h2>
+  <div class="divider center"></div>
+
+  <div class="problem-cards">
+    <div class="problem-card scroll-reveal">
+      <div class="problem-icon">😔</div>
+      <h3>Insegurança constante</h3>
+      <p>Ansiedade antes e durante a relação que sabota o desempenho e cria um ciclo difícil de quebrar.</p>
+    </div>
+    <div class="problem-card scroll-reveal">
+      <div class="problem-icon">💔</div>
+      <h3>Parceira insatisfeita</h3>
+      <p>Aquela sensação de que ela merece mais, e o medo de que isso afaste vocês dois cada vez mais.</p>
+    </div>
+    <div class="problem-card scroll-reveal">
+      <div class="problem-icon">🤐</div>
+      <h3>Difícil falar sobre isso</h3>
+      <p>O assunto é tabu demais para discutir abertamente, e você fica carregando esse peso sozinho.</p>
+    </div>
+    <div class="problem-card scroll-reveal">
+      <div class="problem-icon">🔁</div>
+      <h3>Tentativas sem resultado</h3>
+      <p>Já tentou coisas diferentes, mas sem orientação certa os resultados foram frustrantemente curtos.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODULES -->
+<section>
+  <p class="section-tag scroll-reveal">O que você vai aprender</p>
+  <h2 class="section-title scroll-reveal">Dois módulos. <span>Uma transformação completa.</span></h2>
+  <div class="divider"></div>
+  <p class="section-desc scroll-reveal">Um guia pensado para ele, para ela e para o casal — porque prazer de verdade é construído juntos.</p>
+
+  <div class="modules-wrap">
+    <!-- MÓDULO 1 -->
+    <div class="module-card scroll-reveal">
+      <div class="module-header">
+        <div class="module-num">Módulo 01 — Para Ele</div>
+        <h3 class="module-title">10 Tratamentos para Ejaculação Precoce</h3>
+      </div>
+      <div class="module-visual">
+        <div class="module-visual-inner">🧠</div>
+      </div>
+      <ul class="module-list">
+        <li><span class="check">✦</span> <span>Técnica de compressão e pausa: controle sem ansiedade</span></li>
+        <li><span class="check">✦</span> <span>Exercícios de Kegel masculinos passo a passo</span></li>
+        <li><span class="check">✦</span> <span>Respiração tântrica para prolongar o prazer</span></li>
+        <li><span class="check">✦</span> <span>Dessensibilização progressiva e prática solitária guiada</span></li>
+        <li><span class="check">✦</span> <span>Posições e ritmos estratégicos para maior controle</span></li>
+        <li><span class="check">✦</span> <span>Abordagem da ansiedade de desempenho (causa raiz)</span></li>
+        <li><span class="check">✦</span> <span>Opções naturais, tópicas e quando buscar profissional</span></li>
+        <li><span class="check">✦</span> <span>Como comunicar ao parceiro(a) sem constrangimento</span></li>
+        <li><span class="check">✦</span> <span>Rotina de 21 dias para resultados duradouros</span></li>
+        <li><span class="check">✦</span> <span>Mentalidade e autoconfiança: o que ninguém conta</span></li>
+      </ul>
+    </div>
+
+    <!-- MÓDULO 2 -->
+    <div class="module-card scroll-reveal">
+      <div class="module-header">
+        <div class="module-num">Módulo 02 — Para Ela & o Casal</div>
+        <h3 class="module-title">10 Formas de Chegar ao Orgasmo Feminino</h3>
+      </div>
+      <div class="module-visual">
+        <div class="module-visual-inner">🌸</div>
+      </div>
+      <ul class="module-list">
+        <li><span class="check">✦</span> <span>Mapa completo da anatomia do prazer feminino</span></li>
+        <li><span class="check">✦</span> <span>O papel do clitóris: muito além do óbvio</span></li>
+        <li><span class="check">✦</span> <span>Ponto G: como localizar e estimular com precisão</span></li>
+        <li><span class="check">✦</span> <span>Orgasmo cervical e as zonas erógenas esquecidas</span></li>
+        <li><span class="check">✦</span> <span>Técnicas de estimulação manual para iniciantes e avançados</span></li>
+        <li><span class="check">✦</span> <span>O poder do sexo oral: guia detalhado e prático</span></li>
+        <li><span class="check">✦</span> <span>Posições que maximizam o prazer feminino</span></li>
+        <li><span class="check">✦</span> <span>Como o estado mental influencia o orgasmo (e como mudar)</span></li>
+        <li><span class="check">✦</span> <span>Orgasmo múltiplo: o que é e como facilitar</span></li>
+        <li><span class="check">✦</span> <span>Comunicação aberta: criar um ambiente seguro para ela</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS VISUAL -->
+<div class="benefits-visual">
+  <div style="max-width:1100px; margin:0 auto;">
+    <p class="section-tag scroll-reveal" style="display:block; text-align:center;">O que muda na sua vida</p>
+    <h2 class="section-title scroll-reveal" style="text-align:center;">Resultados que você vai <span>sentir de verdade</span></h2>
+    <div class="divider center"></div>
+
+    <div class="couple-visual scroll-reveal">
+      <div style="text-align:center;">
+        <div class="couple-circle his">🧔</div>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:0.5rem;">Confiança plena</p>
+      </div>
+      <div class="couple-connector">
+        <div class="connector-heart">♥</div>
+        <div class="connector-label">Conexão<br>genuína</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="couple-circle her">👩</div>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:0.5rem;">Prazer realizado</p>
+      </div>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card scroll-reveal">
+        <span class="benefit-icon">⏱️</span>
+        <h3>Controle real</h3>
+        <p>Técnicas comprovadas para durar mais sem ansiedade ou esforço excessivo</p>
+      </div>
+      <div class="benefit-card scroll-reveal">
+        <span class="benefit-icon">🔥</span>
+        <h3>Ela satisfeita</h3>
+        <p>Entenda o corpo feminino e saiba exatamente o que fazer para ela chegar lá</p>
+      </div>
+      <div class="benefit-card scroll-reveal">
+        <span class="benefit-icon">💪</span>
+        <h3>Autoestima elevada</h3>
+        <p>Saia da espiral de insegurança e entre num ciclo de confiança crescente</p>
+      </div>
+      <div class="benefit-card scroll-reveal">
+        <span class="benefit-icon">💬</span>
+        <h3>Comunicação aberta</h3>
+        <p>Aprenda a conversar sobre intimidade sem vergonha ou constrangimento</p>
+      </div>
+      <div class="benefit-card scroll-reveal">
+        <span class="benefit-icon">❤️‍🔥</span>
+        <h3>Relacionamento renovado</h3>
+        <p>Reacenda a chama e reconstrua a intimidade de forma profunda e duradoura</p>
+      </div>
+      <div class="benefit-card scroll-reveal">
+        <span class="benefit-icon">📱</span>
+        <h3>Acesso imediato</h3>
+        <p>Conteúdo digital, discreto. Acesse em qualquer lugar, no seu ritmo</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-tag scroll-reveal">Histórias reais</p>
+  <h2 class="section-title scroll-reveal">O que estão <em>dizendo</em> sobre o guia</h2>
+  <div class="divider center"></div>
+
+  <div class="testi-grid">
+    <div class="testi-card scroll-reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Depois de anos sofrendo em silêncio, esse guia mudou completamente minha relação. Minha parceira percebeu a diferença já na primeira semana. Não tenho palavras para agradecer.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(100,149,237,0.15); color:#6495ED;">👨</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-name">Ricardo M.</div>
+          <div class="testi-location">São Paulo, SP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card scroll-reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Comprei para meu namorado sem ele saber. Aplicamos as técnicas juntos e foi uma revolução. Finalmente sinto que sou prioridade no quarto também. Recomendo de olhos fechados!</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(196,96,122,0.15); color:var(--rose-light);">👩</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-name">Fernanda L.</div>
+          <div class="testi-location">Curitiba, PR</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card scroll-reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Tentei de tudo antes: cremes, distrações, contar em silêncio... Nada funcionava. O método da rotina de 21 dias foi o único que deu resultado real. Vale cada centavo.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(201,168,76,0.15); color:var(--gold);">👨</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-name">Marcos A.</div>
+          <div class="testi-location">Belo Horizonte, MG</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<div class="price-section" id="preco">
+  <p class="section-tag scroll-reveal">Investimento único</p>
+  <h2 class="section-title scroll-reveal">Comece hoje a <span>transformação</span> do seu relacionamento</h2>
+  <div class="divider center"></div>
+
+  <div class="price-box scroll-reveal">
+    <div class="price-best">✦ Oferta por tempo limitado ✦</div>
+    <h3 class="price-name">Guia Conexão Plena — Completo</h3>
+    <p class="price-desc">Acesso imediato aos 2 módulos + bônus exclusivos</p>
+
+    <div class="price-old">De R$ 197,00</div>
+    <div class="price-current">R$ 57</div>
+    <div class="price-period">pagamento único · acesso vitalício</div>
+
+    <ul class="price-includes">
+      <li><span class="price-check">✦</span> <span>Módulo 01: 10 Tratamentos para Ejaculação Precoce</span></li>
+      <li><span class="price-check">✦</span> <span>Módulo 02: 10 Formas de Orgasmo Feminino</span></li>
+      <li><span class="price-check">✦</span> <span>Rotina de 21 dias passo a passo</span></li>
+      <li><span class="price-check">✦</span> <span>Guia de comunicação íntima para casais</span></li>
+      <li><span class="price-check">✦</span> <span>Acesso vitalício em qualquer dispositivo</span></li>
+      <li><span class="price-check">✦</span> <span>Atualizações futuras sem custo adicional</span></li>
+    </ul>
+
+    <a href="#" class="cta-primary" style="display:block; text-align:center;">
+      ✦ Garantir meu acesso agora &rarr;
+    </a>
+
+    <div class="guarantee">
+      <div class="guarantee-icon">🛡️</div>
+      <div class="guarantee-text">
+        <h4>Garantia incondicional de 7 dias</h4>
+        <p>Não gostou por qualquer motivo? Devolvemos 100% do seu dinheiro. Sem perguntas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section>
+  <p class="section-tag scroll-reveal">Dúvidas frequentes</p>
+  <h2 class="section-title scroll-reveal">Perguntas <em>mais comuns</em></h2>
+  <div class="divider"></div>
+
+  <div class="faq-list">
+    <div class="faq-item scroll-reveal">
+      <div class="faq-q">O guia é discreto? Minha privacidade está protegida?</div>
+      <div class="faq-a">Sim, 100%. A compra aparece na fatura com nome genérico, sem qualquer menção ao conteúdo. O acesso é digital e totalmente privado.</div>
+    </div>
+    <div class="faq-item scroll-reveal">
+      <div class="faq-q">As técnicas são baseadas em ciência ou são apenas "dicas"?</div>
+      <div class="faq-a">Todo o conteúdo é embasado em estudos de sexologia, urologia e psicologia sexual. As técnicas apresentadas são utilizadas por profissionais de saúde especializados em saúde sexual.</div>
+    </div>
+    <div class="faq-item scroll-reveal">
+      <div class="faq-q">Em quanto tempo vou ver resultados?</div>
+      <div class="faq-a">Muitos leitores relatam melhoras perceptíveis já na primeira semana. A rotina de 21 dias foi desenhada para criar resultados progressivos e duradouros. Cada pessoa é única, mas os resultados chegam com prática consistente.</div>
+    </div>
+    <div class="faq-item scroll-reveal">
+      <div class="faq-q">Preciso de algum produto ou medicamento junto?</div>
+      <div class="faq-a">Não. O guia foca em técnicas comportamentais e mentais que funcionam independentemente. Uma das seções aborda opções complementares, mas nenhuma é obrigatória para obter resultados.</div>
+    </div>
+    <div class="faq-item scroll-reveal">
+      <div class="faq-q">Funciona para qualquer idade?</div>
+      <div class="faq-a">Sim. As técnicas foram desenvolvidas para funcionar em diferentes faixas etárias, levando em conta as particularidades de cada fase da vida. O guia inclui adaptações específicas quando necessário.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <p class="section-tag scroll-reveal">Sua decisão</p>
+  <h2 class="section-title scroll-reveal">Você merece uma vida íntima <em>plena</em>, satisfatória e <span>sem inseguranças.</span></h2>
+  <p class="section-desc scroll-reveal">Milhares de casais já deram esse passo. O próximo pode ser você.</p>
+  <a href="#preco" class="cta-primary scroll-reveal">✦ Quero transformar meu relacionamento &rarr;</a>
+  <p class="cta-note scroll-reveal" style="margin-top:1rem;">🔒 Compra segura · Acesso imediato · Garantia de 7 dias</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:0.5rem;">
+    <a href="#">Termos de Uso</a> &nbsp;·&nbsp;
+    <a href="#">Política de Privacidade</a> &nbsp;·&nbsp;
+    <a href="#">Contato</a>
+  </p>
+  <p style="margin-top:0.5rem;">© 2025 Conexão Plena · Todos os direitos reservados</p>
+  <p style="margin-top:0.5rem; font-size:0.75rem;">Este produto não substitui orientação médica ou psicológica profissional. Consulte um especialista se necessário.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.scroll-reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
